@@ -815,14 +815,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2192e7fb319ede409db6f570107c0c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  keyInputField: {fileID: 18407433}
+  valueInputField: {fileID: 656947320}
+  addButton: {fileID: 1227046746}
+  removeButton: {fileID: 56317920}
+  clearButton: {fileID: 1301034320}
+  hashTableTypeDropdown: {fileID: 1904922670}
+  probingStrategyDropdown: {fileID: 967303179}
   nodePrefab: {fileID: 1607714857611882830, guid: d4e1319aa48571a498edffc200b4cb62, type: 3}
-  contentTransform: {fileID: 1874937797}
-  scrollRect: {fileID: 948646941}
-  nodeSpacing: 10
-  nodeHeight: 60
-  emptyBucketColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
-  occupiedBucketColor: {r: 0.5, g: 0.8, b: 1, a: 1}
-  collisionBucketColor: {r: 1, g: 0.7, b: 0.5, a: 1}
+  visualizationContainer: {fileID: 1874937797}
+  horizontalSpacing: 2
+  verticalSpacing: 2
 --- !u!1 &273409858
 GameObject:
   m_ObjectHideFlags: 0
