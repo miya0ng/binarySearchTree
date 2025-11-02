@@ -19,6 +19,7 @@ public class HashTableVisualizer : MonoBehaviour
     public Button removeButton;
     public Button clearButton;
     public TMP_Dropdown hashTableTypeDropdown;
+    public TMP_Dropdown probingStrategyDropdown;
 
     [Header("Visualization")]
     public GameObject nodePrefab;
@@ -46,10 +47,13 @@ public class HashTableVisualizer : MonoBehaviour
         removeButton.onClick.AddListener(OnRemoveButtonClicked);
         clearButton.onClick.AddListener(OnClearButtonClicked);
         hashTableTypeDropdown.onValueChanged.AddListener(OnHashTableTypeChanged);
+        probingStrategyDropdown.onValueChanged.AddListener(OnProbingStrategyChanged);
 
-        // Set dropdown to OpenAddressing (value 0)
+        // Set dropdown to OpenAddressing (value 0) and Linear probing (value 0)
         hashTableTypeDropdown.value = 0;
         hashTableTypeDropdown.RefreshShownValue();
+        probingStrategyDropdown.value = 0;
+        probingStrategyDropdown.RefreshShownValue();
 
         // Initial visualization
         VisualizeHashTable();
@@ -62,7 +66,8 @@ public class HashTableVisualizer : MonoBehaviour
         switch (type)
         {
             case HashTableType.OpenAddressing:
-                openAddressingTable = new OpenAddressingHashTable<string, string>(ProbingStrategy.Linear);
+                ProbingStrategy strategy = GetCurrentProbingStrategy();
+                openAddressingTable = new OpenAddressingHashTable<string, string>(strategy);
                 break;
             case HashTableType.Chaining:
                 chainingTable = new ChaningHashTable<string, string>();
@@ -70,6 +75,20 @@ public class HashTableVisualizer : MonoBehaviour
             case HashTableType.Simple:
                 simpleTable = new SimpleHashTable<string, string>();
                 break;
+        }
+    }
+
+    private ProbingStrategy GetCurrentProbingStrategy()
+    {
+        if (probingStrategyDropdown == null)
+            return ProbingStrategy.Linear;
+
+        switch (probingStrategyDropdown.value)
+        {
+            case 0: return ProbingStrategy.Linear;
+            case 1: return ProbingStrategy.Quadratic;
+            case 2: return ProbingStrategy.DoubleHash;
+            default: return ProbingStrategy.Linear;
         }
     }
 
@@ -212,6 +231,24 @@ public class HashTableVisualizer : MonoBehaviour
 
         Debug.Log($"Changed hash table type to: {newType}");
         VisualizeHashTable();
+    }
+
+    private void OnProbingStrategyChanged(int index)
+    {
+        // Only reinitialize if current type is OpenAddressing
+        if (currentType == HashTableType.OpenAddressing)
+        {
+            ProbingStrategy strategy = GetCurrentProbingStrategy();
+            openAddressingTable = new OpenAddressingHashTable<string, string>(strategy);
+
+            selectedKey = null;
+            selectedValue = null;
+            keyInputField.text = "";
+            valueInputField.text = "";
+
+            Debug.Log($"Changed probing strategy to: {strategy}");
+            VisualizeHashTable();
+        }
     }
 
     private void OnNodeClicked(string key, string value)
