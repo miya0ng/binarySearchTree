@@ -2,11 +2,12 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.EventSystems;
 using System;
+using UnityEngine.UI;
 
 public class HashNodeVisualizer : MonoBehaviour, IPointerClickHandler
 {
     public SpriteRenderer nodeRenderer;
-    public TextMeshPro nodeText;
+    public TextMeshProUGUI nodeText;
 
     private string key;
     private string value;
